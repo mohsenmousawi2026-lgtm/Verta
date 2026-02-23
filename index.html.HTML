@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" id="html-tag">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VERTA Engine Power | Precision German Lubricants</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Orbitron:wght@400;700;900&family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #ffb703;
+            --red: #d90429;
+            --dark: #050505;
+            --glass: rgba(255, 255, 255, 0.05);
+            --text-grey: #a0a0a0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; text-decoration: none; transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); }
+        
+        [lang="ar"] body { font-family: 'Cairo', sans-serif; text-align: right; }
+        [lang="en"] body { font-family: 'Montserrat', sans-serif; text-align: left; }
+
+        body { background: #fff; color: #1a1a1a; overflow-x: hidden; scroll-behavior: smooth; }
+
+        /* --- Luxury Navigation --- */
+        header { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .top-nav { background: var(--dark); padding: 12px 5%; display: flex; justify-content: space-between; align-items: center; color: #fff; }
+        .lang-btn { background: var(--gold); border: none; padding: 6px 20px; border-radius: 50px; cursor: pointer; font-weight: 900; font-family: 'Orbitron', 'Cairo'; font-size: 0.7rem; letter-spacing: 1px; }
+        
+        .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 15px 5%; border-bottom: 4px solid var(--gold); }
+        .logo img { max-width: 160px; filter: drop-shadow(2px 2px 5px rgba(0,0,0,0.1)); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--dark); font-weight: 800; font-size: 0.8rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: var(--red); transition: 0.3s; }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* --- Page Transitions --- */
+        .page { display: none; min-height: 85vh; animation: slideUp 0.7s ease-out; }
+        .page.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Hero Section --- */
+        .hero { padding: 150px 5%; background: linear-gradient(45deg, rgba(0,0,0,0.8), rgba(0,0,0,0.4)), url('LOGO.JPG'); background-size: cover; background-position: center; color: #fff; text-align: center; clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+        .hero h1 { font-family: 'Orbitron'; font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; color: var(--gold); line-height: 1.1; margin-bottom: 20px; }
+        .hero p { font-size: 1.2rem; max-width: 800px; margin: auto; opacity: 0.9; font-weight: 300; }
+
+        .container { max-width: 1200px; margin: auto; padding: 80px 20px; }
+
+        /* --- Dynamic Compatibility Belt --- */
+        .comp-belt { background: var(--dark); padding: 30px 0; overflow: hidden; position: relative; margin-top: -40px; }
+        .belt-wrapper { display: flex; gap: 50px; animation: scroll 25s linear infinite; width: max-content; }
+        .belt-wrapper span { color: #fff; font-family: 'Orbitron'; font-weight: 700; font-size: 1.2rem; opacity: 0.6; display: flex; align-items: center; gap: 10px; }
+        .belt-wrapper span::before { content: '●'; color: var(--gold); font-size: 0.8rem; }
+        @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* --- Product Showroom --- */
+        .showroom-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; margin-top: 50px; }
+        .prod-card { background: #fff; border-radius: 30px; padding: 40px; border: 1px solid #eee; position: relative; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.03); }
+        .prod-card:hover { transform: translateY(-15px); border-color: var(--gold); box-shadow: 0 30px 60px rgba(0,0,0,0.1); }
+        .prod-card img { width: 100%; max-height: 350px; object-fit: contain; margin-bottom: 25px; filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15)); }
+        .prod-card h3 { font-family: 'Orbitron'; font-size: 1.8rem; margin-bottom: 15px; color: var(--dark); }
+        .prod-card p { font-size: 0.95rem; color: #555; line-height: 1.7; }
+        .tech-specs { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+        .spec-tag { background: var(--light-grey); padding: 4px 12px; border-radius: 5px; font-size: 0.75rem; font-weight: 700; color: var(--red); border: 1px solid #ddd; }
+
+        /* --- Why VERTA (The Science) --- */
+        .science-section { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .stat-circle { border-left: 5px solid var(--gold); padding-left: 20px; margin-bottom: 30px; }
+        .stat-circle h4 { font-family: 'Orbitron'; color: var(--red); font-size: 1.5rem; }
+
+        footer { background: var(--dark); color: var(--text-grey); padding: 80px 5%; text-align: center; }
+        .footer-logo { max-width: 120px; filter: brightness(0) invert(1); opacity: 0.3; margin-bottom: 30px; }
+
+        @media (max-width: 768px) {
+            .science-section { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-nav">
+            <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">العربية</button>
+            <div id="topText" style="font-family:'Orbitron'; font-size: 0.6rem; letter-spacing: 2px;">CERTIFIED GERMAN FORMULA</div>
+        </div>
+        <nav class="nav-container">
+            <div class="logo"><img src="LOGO.JPG" alt="VERTA"></div>
+            <div class="nav-links">
+                <a onclick="showPage('home')" id="navHome">Home</a>
+                <a onclick="showPage('products')" id="navProducts">Products</a>
+                <a onclick="showPage('science')" id="navScience">The Science</a>
+                <a onclick="showPage('company')" id="navCompany">Legacy</a>
+                <a onclick="showPage('contact')" id="navContact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="home" class="page active">
+        <section class="hero">
+            <h1 id="heroTitle">THE HEART OF YOUR ENGINE</h1>
+            <p id="heroSub">German engineering meets advanced molecular protection. Because your engine deserves a life without friction.</p>
+        </section>
+
+        <div class="comp-belt">
+            <div class="belt-wrapper">
+                <span>VOLVO</span> <span>MERCEDES-BENZ</span> <span>BMW</span> <span>TOYOTA</span> 
+                <span>AUDI</span> <span>HYUNDAI</span> <span>KIA</span> <span>NISSAN</span> 
+                <span>LEXUS</span> <span>PORSCHE</span> <span>VOLKSWAGEN</span> <span>VOLVO</span>
+                <span>VOLVO</span> <span>MERCEDES-BENZ</span> <span>BMW</span> <span>TOYOTA</span> 
+                <span>AUDI</span> <span>HYUNDAI</span> <span>KIA</span> <span>NISSAN</span>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="science-section">
+                <div data-aos="fade-right">
+                    <h2 id="homeAboutTitle" style="font-family:'Orbitron'; font-size: 2.5rem; margin-bottom: 25px;">More Than Just Oil.</h2>
+                    <p id="homeAboutDesc" style="font-size: 1.1rem; color: #444; margin-bottom: 30px;">VERTA lubricants are designed to withstand the most extreme pressures. Our unique German formula creates a "Tungsten-like" shield on your engine parts, reducing heat by up to 15% and noise by 20%.</p>
+                    <div class="stat-circle">
+                        <h4 id="stat1T">99% Friction Reduction</h4>
+                        <p id="stat1D">Advanced polymers prevent metal-to-metal contact.</p>
+                    </div>
+                    <div class="stat-circle">
+                        <h4 id="stat2T">Zero Cold-Start Wear</h4>
+                        <p id="stat2D">Instant lubrication from the first second of ignition.</p>
+                    </div>
+                </div>
+                <div data-aos="zoom-in" style="text-align: center;">
+                    <img src="10W40.PNG" style="width: 100%; max-width: 450px; filter: drop-shadow(0 30px 50px rgba(0,0,0,0.2));">
+                    <p style="font-family:'Orbitron'; margin-top: 20px; font-weight: 900; color: var(--red);" id="spotlightTag">BESTSELLER: 10W40 SN</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="products" class="page">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;">
+                <h2 id="prodTitle" style="font-family:'Orbitron'; font-size: 3rem;">Precision Inventory</h2>
+                <p id="prodSub" style="color: #666;">Tailored formulas for every mechanical requirement.</p>
+            </div>
+
+            <div class="showroom-grid">
+                <div class="prod-card" data-aos="fade-up">
+                    <img src="10W40.PNG">
+                    <h3>10W40 SN</h3>
+                    <p id="p1D">The legendary semi-synthetic balance. Perfect for everyday performance, high-mileage protection, and superior sludge control.</p>
+                    <div class="tech-specs">
+                        <span class="spec-tag">API SN/CF</span> <span class="spec-tag">ACEA A3/B4</span> <span class="spec-tag">TBN 10+</span>
+                    </div>
+                </div>
+                <div class="prod-card" data-aos="fade-up" data-aos-delay="100">
+                    <img src="5W30.PNG">
+                    <h3>5W30 C3</h3>
+                    <p id="p2D">Fully synthetic masterpiece. Designed for modern Turbo-GDI engines and vehicles with DPF systems (BMW, Volvo, Mercedes).</p>
+                    <div class="tech-specs">
+                        <span class="spec-tag">ACEA C3</span> <span class="spec-tag">MB 229.51</span> <span class="spec-tag">VOLVO VCC</span>
+                    </div>
+                </div>
+                <div class="prod-card" data-aos="fade-up" data-aos-delay="200">
+                    <img src="ATF.PNG">
+                    <h3>ATF DX III</h3>
+                    <p id="p3D">Extreme pressure transmission fluid. Ensures silk-smooth shifting and superior cooling for automatic gearboxes.</p>
+                    <div class="tech-specs">
+                        <span class="spec-tag">Dexron III-H</span> <span class="spec-tag">Allison C4</span> <span class="spec-tag">Anti-Shudder</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="science" class="page">
+        <div class="container">
+            <h2 id="sciTitle" style="font-family:'Orbitron'; font-size: 2.5rem; text-align: center; margin-bottom: 50px;">The Molecular Guard</h2>
+            <div class="science-section">
+                <div data-aos="fade-right">
+                    <h3 id="sciH1" style="color:var(--red); margin-bottom: 15px;">1. Nano-Film Protection</h3>
+                    <p id="sciP1" style="margin-bottom: 30px;">Traditional oils drain to the bottom when the engine is off. VERTA's magnetic-like molecules stay attached to the cylinders, ensuring your engine is protected during the most critical moment: The Start.</p>
+                    
+                    <h3 id="sciH2" style="color:var(--red); margin-bottom: 15px;">2. Thermal Integrity</h3>
+                    <p id="sciP2" style="margin-bottom: 30px;">In stop-and-go traffic or desert heat, oil can become thin like water. VERTA maintains its viscosity index, acting as a structural component of the engine itself.</p>
+                </div>
+                <div data-aos="fade-left" style="background: var(--light-grey); padding: 40px; border-radius: 30px;">
+                    <h3 id="sciH3" style="font-family:'Orbitron'; margin-bottom: 20px;">Performance Results</h3>
+                    <div style="margin-bottom: 20px;">
+                        <span id="label1">Engine Cleanliness</span>
+                        <div style="height: 10px; background: #ddd; border-radius: 5px; margin-top: 5px;">
+                            <div style="width: 95%; height: 100%; background: var(--gold); border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <span id="label2">Fuel Economy Improvement</span>
+                        <div style="height: 10px; background: #ddd; border-radius: 5px; margin-top: 5px;">
+                            <div style="width: 88%; height: 100%; background: var(--red); border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="company" class="page">
+        <div class="container" style="text-align: center; max-width: 900px;">
+            <h2 id="legacyTitle" style="font-family:'Orbitron'; font-size: 3rem; margin-bottom: 30px; color: var(--gold);">GERMAN HERITAGE</h2>
+            <p id="legacyText" style="font-size: 1.3rem; line-height: 2; color: #555;">VERTA Engine Power was established with one vision: To bring the uncompromising quality of German industrial lubrication to the global market. Our products are the result of decades of laboratory research and real-world testing on the Autobahns of Germany. We don't just sell oil; we sell peace of mind.</p>
+        </div>
+    </main>
+
+    <main id="contact" class="page">
+        <div class="container" style="text-align: center;">
+            <h2 id="conTitle" style="font-family:'Orbitron'; margin-bottom: 40px;">GLOBAL ASSISTANCE</h2>
+            <div class="showroom-grid">
+                <div class="prod-card">
+                    <h4 style="color:var(--red)">LEBANON HUB</h4>
+                    <p>Distribution & Sales</p>
+                    <a href="https://wa.me/96170749435" style="font-weight: 900; color: var(--dark); font-size: 1.2rem;">+961 70 749 435</a>
+                </div>
+                <div class="prod-card">
+                    <h4 style="color:var(--red)">GERMANY HQ</h4>
+                    <p>Technical & Logistics</p>
+                    <a href="https://wa.me/4915206703721" style="font-weight: 900; color: var(--dark); font-size: 1.2rem;">+49 1520 6703721</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <img src="LOGO.JPG" class="footer-logo">
+        <p id="footerText">© 2026 VERTA ENGINE POWER GERMANY | ENGINEERED TO PROTECT</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        const translations = {
+            en: {
+                langBtn: "العربية", navHome: "Home", navProducts: "Products", navScience: "The Science", navCompany: "Legacy", navContact: "Contact",
+                heroTitle: "THE HEART OF YOUR ENGINE", heroSub: "German engineering meets advanced molecular protection. Because your engine deserves a life without friction.",
+                homeAboutTitle: "More Than Just Oil.", homeAboutDesc: "VERTA lubricants are designed to withstand the most extreme pressures. Our unique German formula creates a shield on your engine parts.",
+                stat1T: "99% Friction Reduction", stat1D: "Advanced polymers prevent metal-to-metal contact.",
+                stat2T: "Zero Cold-Start Wear", stat2D: "Instant lubrication from the first second of ignition.",
+                spotlightTag: "BESTSELLER: 10W40 SN", prodTitle: "Precision Inventory", prodSub: "Tailored formulas for every mechanical requirement.",
+                p1D: "The legendary semi-synthetic balance. Perfect for everyday performance, high-mileage protection, and superior sludge control.",
+                p2D: "Fully synthetic masterpiece. Designed for modern Turbo-GDI engines and vehicles with DPF systems (BMW, Volvo, Mercedes).",
+                p3D: "Extreme pressure transmission fluid. Ensures silk-smooth shifting and superior cooling for automatic gearboxes.",
+                sciTitle: "The Molecular Guard", sciH1: "1. Nano-Film Protection", sciP1: "Our magnetic-like molecules stay attached to the cylinders, ensuring protection during the start.",
+                sciH2: "2. Thermal Integrity", sciP2: "VERTA maintains its viscosity index even in stop-and-go traffic or desert heat.",
+                sciH3: "Performance Results", label1: "Engine Cleanliness", label2: "Fuel Economy Improvement",
+                legacyTitle: "GERMAN HERITAGE", legacyText: "VERTA Engine Power was established with one vision: To bring the uncompromising quality of German industrial lubrication to the global market...",
+                conTitle: "GLOBAL ASSISTANCE", footerText: "© 2026 VERTA ENGINE POWER GERMANY | ENGINEERED TO PROTECT"
+            },
+            ar: {
+                langBtn: "English", navHome: "الرئيسية", navProducts: "المنتجات", navScience: "علم الزيوت", navCompany: "إرثنا", navContact: "اتصل بنا",
+                heroTitle: "نبض محرك سيارتك", heroSub: "الهندسة الألمانية تلتقي مع الحماية الجزيئية المتطورة. لأن محركك يستحق حياة بلا احتكاك.",
+                homeAboutTitle: "أكثر من مجرد زيت.", homeAboutDesc: "تم تصميم زيوت فيرتا لتتحمل أقسى الضغوط. تركيبتنا الألمانية الفريدة تخلق درعاً واقياً على أجزاء محركك.",
+                stat1T: "99% تقليل للاحتكاك", stat1D: "بوليمرات متطورة تمنع تلامس المعادن ببعضها البعض.",
+                stat2T: "صفر تآكل عند التشغيل", stat2D: "تزييت فوري من اللحظة الأولى لتشغيل المحرك.",
+                spotlightTag: "الأكثر مبيعاً: 10W40 SN", prodTitle: "دليل المنتجات", prodSub: "تركيبات مخصصة لكل المتطلبات الميكانيكية.",
+                p1D: "التوازن الأسطوري لنصف الاصطناعي. مثالي للأداء اليومي، وحماية المحركات القديمة، والتحكم الفائق في الترسبات.",
+                p2D: "تحفة اصطناعية بالكامل. مصمم لمحركات التيربو الحديثة والسيارات المزودة بأنظمة DPF (فولفو، بي إم دبليو، مرسيدس).",
+                p3D: "سائل ناقل الحركة للضغط العالي. يضمن غيارات سلسة كالحرير وتبريداً فائقاً لعلب السرعة الأوتوماتيكية.",
+                sciTitle: "الحارس الجزيئي", sciH1: "1. حماية غشاء النانو", sciP1: "جزيئاتنا الشبيهة بالمغناطيس تبقى ملتصقة بالاسطوانات، مما يضمن الحماية أثناء لحظة التشغيل الحرجة.",
+                sciH2: "2. السلامة الحرارية", sciP2: "يحافظ فيرتا على مؤشر اللزوجة الخاص به حتى في زحمة السير أو حرارة الصحراء الحارقة.",
+                sciH3: "نتائج الأداء", label1: "نظافة المحرك الداخلية", label2: "تحسن استهلاك الوقود",
+                legacyTitle: "الإرث الألماني", legacyText: "تأسست فيرتا إنرجي باور برؤية واحدة: تقديم الجودة الألمانية غير المساوم عليها إلى السوق العالمي. منتجاتنا هي نتيجة عقود من الأبحاث...",
+                conTitle: "الدعم العالمي", footerText: "© 2026 فيرتا إنرجي باور ألمانيا | هندسة تهدف للحماية"
+            }
+        };
+
+        let currentLang = 'en';
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            document.getElementById('html-tag').setAttribute('lang', currentLang);
+            document.getElementById('html-tag').setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            for (let key in translations[currentLang]) {
+                const el = document.getElementById(key);
+                if (el) el.innerText = translations[currentLang][key];
+            }
+            document.getElementById('langBtn').innerText = translations[currentLang].langBtn;
+        }
+    </script>
+</body>
+</html>
